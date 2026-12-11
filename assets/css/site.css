@@ -235,6 +235,12 @@ p { margin: 0 0 1em; }
 .game .tag { display: inline-block; align-self: flex-start; font-size: .78rem; font-weight: 900; text-transform: uppercase; letter-spacing: .06em; color: #14121F; padding: .3em .85em; border-radius: 999px; margin-bottom: 12px; box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .65); }
 .game.pink .tag { background: linear-gradient(180deg, #FFC2E1, #FF9ACB); }
 .game.blue .tag { background: linear-gradient(180deg, #BFD8FF, #8DBBFF); }
+.game.sun img { border-bottom-color: var(--sun, #FFD23F); }
+.game.grape img { border-bottom-color: #7B3FE4; }
+.game.sun .tag { background: linear-gradient(180deg, #FFF1B8, #FFD23F); }
+.game.grape .tag { background: linear-gradient(180deg, #E2D2FF, #B99BF5); }
+.subhead { margin-top: 56px; }
+.subhead-title { font-size: clamp(1.4rem, 2.6vw, 1.9rem); }
 .game.lime .tag { background: linear-gradient(180deg, #D7FF7A, #A6F000); }
 .game .status { margin-top: auto; padding-top: 14px; font-size: .95rem; color: var(--ink-soft); }
 .game .status strong { color: var(--ink); }
