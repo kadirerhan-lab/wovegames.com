@@ -14,4 +14,18 @@
     <xhtml:link rel="alternate" hreflang="tr" href="https://wovegames.com/tr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://wovegames.com/"/>
   </url>
+  <url>
+    <loc>https://wovegames.com/privacy/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wovegames.com/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://wovegames.com/tr/gizlilik/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wovegames.com/privacy/"/>
+  </url>
+  <url>
+    <loc>https://wovegames.com/tr/gizlilik/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wovegames.com/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://wovegames.com/tr/gizlilik/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wovegames.com/privacy/"/>
+  </url>
 </urlset>
