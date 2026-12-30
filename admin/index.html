@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Wove Games yönetim paneli</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237B3FE4'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='sans-serif'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<header class="ust">
+  <span class="marka">Wove Games · yönetim paneli</span>
+  <span class="kullanici" id="kullanici" hidden><span id="eposta"></span> <button type="button" id="cikis" class="ikincil">Çıkış</button></span>
+</header>
+
+<main id="giris" class="giris" hidden>
+  <h1>Yönetim paneli</h1>
+  <p>Yalnızca şirket hesabıyla girilir.</p>
+  <button type="button" id="giris-btn" class="birincil">Google ile giriş yap</button>
+  <p class="hata" id="giris-hata" role="alert" hidden></p>
+</main>
+
+<main id="yukleniyor" class="giris"><p>Yükleniyor…</p></main>
+
+<main id="panel" class="wg-wrap" hidden>
+  <p class="wg-banner" id="ornek-uyari" hidden><b>Örnek veri.</b> Bu sayfadaki bütün sayılar uydurmadır; panelin nasıl görüneceğini göstermek için bir betikle üretildi. Hiçbir oyun henüz yayında değil.</p>
+  <div class="wg-card" id="bos" hidden>
+    <h2 class="wg-h">Henüz veri yok</h2>
+    <p>Veritabanında henüz panel verisi yok. Gerçek veri bağlantıları kurulunca sayılar burada görünecek.</p>
+  </div>
+  <div id="icerik" hidden>
+  <h1 class="wg-title">Wove Games yönetim paneli</h1>
+  <p class="wg-lead">Son 28 günde reklam geliri <b data-d="t-gelir">—</b>, reklam harcaması <b data-d="t-harcama">—</b>. <b data-d="t-oyun">—</b> oyunun <b data-d="t-artir">—</b> tanesinde bütçeyi artırmak, <b data-d="t-azalt">—</b> tanesinde azaltmak öneriliyor; <b data-d="t-bekle">—</b> oyunda karar için veri henüz yetersiz.</p>
+
+  <div class="wg-tiles">
+    <div class="wg-card"><div class="wg-k">Reklam geliri · son 28 gün</div><div class="wg-v" data-d="k-gelir">—</div></div>
+    <div class="wg-card"><div class="wg-k">Reklam harcaması · son 28 gün</div><div class="wg-v" data-d="k-harcama">—</div></div>
+    <div class="wg-card"><div class="wg-k">Net (gelir − harcama) · son 28 gün</div><div class="wg-v" data-d="k-net">—</div></div>
+    <div class="wg-card"><div class="wg-k">Oyuncu · son 28 gün</div><div class="wg-v" data-d="k-oyuncu">—</div></div>
+    <div class="wg-card"><div class="wg-k">Tahmini net · önümüzdeki 14 gün</div><div class="wg-v" data-d="k-tahmin">—</div></div>
+  </div>
+
+  <div class="wg-card">
+    <h2 class="wg-h">Bu hafta ne yapmalı</h2>
+    <div class="wg-tw"><table class="wg-table wg-eylem">
+      <thead><tr><th>Oyun</th><th>Öneri</th><th>Gerekçe</th><th>Dikkat</th></tr></thead>
+      <tbody id="t-eylem"></tbody>
+    </table></div>
+    <p class="wg-note">Öneri kuralı: bir oyuncunun 90 günde getirmesi beklenen gelir, o oyuncuyu kazanma maliyetinin en az 1,2 katıysa Artır; 0,8 katının altındaysa Azalt; arası İzle. Oyun 14 günden kısa süredir yayındaysa Bekle. Sınırlar başlangıç değeridir.</p>
+  </div>
+
+  <div class="wg-card">
+    <h2 class="wg-h">Günlük gelir ve harcama, 14 günlük tahminle</h2>
+    <div class="wg-legend"><span><i class="wg-sw" style="border-color:var(--s1)"></i>Reklam geliri</span><span><i class="wg-sw" style="border-color:var(--s2)"></i>Reklam harcaması</span><span><i class="wg-sw wg-dash"></i>Tahmin (kesikli)</span></div>
+    <div class="wg-chart" id="c-trend">—</div>
+    <p class="wg-note">Tahmin, son 28 günün doğrusal eğiliminin uzatılmasıdır. Gerçek veride mevsim ve kampanya etkisi ayrıca ele alınacak.</p>
+  </div>
+
+  <div class="wg-card">
+    <h2 class="wg-h">Hangi oyun reklam harcamasını geri kazandırıyor</h2>
+    <div class="wg-chart" id="c-roas">—</div>
+    <p class="wg-note">Geri dönüş: reklamla kazanılan bir oyuncunun 90 günde getirmesi beklenen gelir bölü o oyuncuyu kazanma maliyeti. 1,0 başabaş demektir. Yalnızca reklamla gelen oyuncular sayılır.</p>
+  </div>
+
+  <div class="wg-card">
+    <h2 class="wg-h">Oyun başına ayrıntı</h2>
+    <div class="wg-tw"><table class="wg-table">
+      <thead><tr><th>Oyun</th><th>Reklamla gelen</th><th>Kendiliğinden gelen</th><th>Oyuncu başı gelir, 90 gün ($)</th><th>Oyuncu başı maliyet ($)</th><th>Geri ödeme (gün)</th><th>1. gün dönen (%)</th><th>7. gün (%)</th><th>30. gün (%)</th><th>Gelir, 28 gün ($)</th><th>Harcama, 28 gün ($)</th><th>Çökmesiz (%)</th><th>Yayında (gün)</th></tr></thead>
+      <tbody id="t-satirlar"></tbody>
+    </table></div>
+    <p class="wg-note">Geri ödeme: reklamla kazanılan bir oyuncunun maliyetini kaç günde çıkardığı; boşsa 90 günde çıkarmıyor. Dönen oyuncu yüzdeleri kurulumdan 1, 7 ve 30 gün sonra hâlâ oynayanları gösterir.</p>
+  </div>
+  <p class="wg-note" id="guncelleme"></p>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
